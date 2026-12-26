@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  VOLUNTEER
+  SECRETARY
+  MANAGER
+}
+
+model ExampleNote {
+  id            String   @id @default(cuid())
+  title         String
+  content       String
+  createdByRole Role
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Add approved feature models below.
